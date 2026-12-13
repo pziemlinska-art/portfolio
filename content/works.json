@@ -4,7 +4,7 @@
     "year": 2026,
     "medium": "Oil on paper",
     "size": "15 × 10 cm, sketch",
-    "status": "request",
+    "status": "none",
     "section": "paintings",
     "images": [
       "images/works/states-of-being-01.jpg",
@@ -18,7 +18,7 @@
     "year": 2026,
     "medium": "Oil on canvas",
     "size": "100 × 120 cm",
-    "status": "request",
+    "status": "none",
     "section": "paintings",
     "images": [
       "images/works/search.jpg",
@@ -40,7 +40,7 @@
     "year": 2026,
     "medium": "Oil pastel on paper",
     "size": "15 × 21 cm",
-    "status": "request",
+    "status": "none",
     "section": "paintings",
     "images": [
       "images/works/wild-things-of-lindos.jpg"
@@ -52,7 +52,7 @@
     "year": 2026,
     "medium": "Oil on paper",
     "size": "21 × 30 cm",
-    "status": "request",
+    "status": "none",
     "section": "paintings",
     "images": [
       "images/works/summer-chapter-still-life.jpg"
@@ -64,7 +64,7 @@
     "year": 2026,
     "medium": "Oil on paper",
     "size": "30 × 40 cm",
-    "status": "request",
+    "status": "none",
     "section": "paintings",
     "images": [
       "images/works/sweetness-of-doing-nothing_01.jpg",
@@ -77,7 +77,7 @@
     "year": 2026,
     "medium": "Oil on board",
     "size": "59 × 84 cm",
-    "status": "request",
+    "status": "none",
     "section": "paintings",
     "images": [
       "images/works/red-drapery-still-life-01.jpg",
@@ -94,7 +94,7 @@
     "year": 2026,
     "medium": "Oil on canvas",
     "size": "50 × 60 cm",
-    "status": "request",
+    "status": "none",
     "section": "paintings",
     "images": [
       "images/works/nobody-knows-the-way_01.jpg",
@@ -106,7 +106,7 @@
     "year": 2026,
     "medium": "Oil on canvas",
     "size": "40 × 50 cm",
-    "status": "request",
+    "status": "none",
     "section": "paintings",
     "images": [
       "images/works/untamed-experiment.jpg"
@@ -129,7 +129,7 @@
     "year": 2026,
     "medium": "Oil on canvas",
     "size": "20 × 20 cm, series",
-    "status": "request",
+    "status": "none",
     "section": "paintings",
     "images": [
       "images/works/out-of-the-blue_01.jpg",
@@ -142,7 +142,7 @@
     "year": 2026,
     "medium": "Oil pastel on paper",
     "size": "15 × 21 cm",
-    "status": "request",
+    "status": "none",
     "section": "paintings",
     "images": [
       "images/works/sketch-from-greece-03.jpg",
@@ -156,7 +156,7 @@
     "year": 2026,
     "medium": "Oil on paper",
     "size": "9 × 14 cm",
-    "status": "request",
+    "status": "none",
     "section": "paintings",
     "images": [
       "images/works/sketch-from-greece-01.jpg"
@@ -168,7 +168,7 @@
     "year": 2026,
     "medium": "Oil on paper",
     "size": "9 × 14 cm",
-    "status": "request",
+    "status": "none",
     "section": "paintings",
     "images": [
       "images/works/sketch-from-greece-02.jpg"
@@ -180,7 +180,7 @@
     "year": 2026,
     "medium": "Oil on paper",
     "size": "9 × 14 cm",
-    "status": "request",
+    "status": "none",
     "section": "paintings",
     "images": [
       "images/works/sketch-from-greece-04.jpg"
@@ -192,7 +192,7 @@
     "year": 2026,
     "medium": "Oil on paper",
     "size": "9 × 14 cm",
-    "status": "request",
+    "status": "none",
     "section": "paintings",
     "images": [
       "images/works/sketch-from-greece-07.jpg"
@@ -204,7 +204,7 @@
     "year": 2026,
     "medium": "Oil on board",
     "size": "30 × 30 cm",
-    "status": "request",
+    "status": "none",
     "section": "paintings",
     "images": [
       "images/works/we-still-share-the-same-sky.jpg"
@@ -215,7 +215,7 @@
     "year": 2026,
     "medium": "Oil on paper",
     "size": "30 × 40 cm",
-    "status": "request",
+    "status": "none",
     "section": "paintings",
     "images": [
       "images/works/still-life-study.jpg"
@@ -238,7 +238,7 @@
     "year": 2026,
     "medium": "Oil on paper",
     "size": "21 × 30 cm",
-    "status": "request",
+    "status": "none",
     "section": "paintings",
     "images": [
       "images/works/in-the-garden.jpg"

@@ -32,13 +32,14 @@ content:
       - name: status
         label: Availability
         type: select
-        default: request
+        default: none
+        description: "Keep 'Don't show' until you're registered to sell. The other options show sales info on the site."
         options:
           values:
+            - { value: none, label: "Don't show (year only)" }
             - { value: request, label: "Price on request" }
             - { value: available, label: "Available (for sale)" }
             - { value: sold, label: "Sold" }
-            - { value: none, label: "Don't show (year only)" }
       - name: price
         label: Price
         type: string

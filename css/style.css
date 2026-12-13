@@ -299,6 +299,17 @@ button { font: inherit; color: inherit; }
 }
 
 .prose a { text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.legal { margin-top: 8px; }
+.legal h2 {
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 36px 0 10px;
+}
+.legal .updated { margin-top: 36px; font-size: 13px; color: var(--muted); }
 .prose a:hover { color: var(--accent); }
 
 .cv { margin-top: 64px; max-width: 40em; }
