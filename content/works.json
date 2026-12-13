@@ -276,14 +276,5 @@
     "images": [
       "images/works/female-portrait-with-red background.jpg"
     ]
-  },
-  {
-    "title": "Test painting",
-    "year": 2026,
-    "medium": "Hhhhh",
-    "size": "100 x 100 cm",
-    "status": "none",
-    "section": "paintings",
-    "description": "Lorem Ipsum lorem Lorem Ipsum lorem"
   }
 ]
