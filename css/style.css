@@ -226,7 +226,7 @@ button { font: inherit; color: inherit; }
 .c-title {
   font-family: var(--serif);
   font-style: italic;
-  font-size: 18px;
+  font-size: 21px;
   line-height: 1.2;
   letter-spacing: -0.02em;
 }
