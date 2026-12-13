@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Polina Ziemlinska — Figurative Painter in Berlin</title>
+  <meta name="description" content="Paintings by Polina Ziemlinska, an emerging figurative artist in Berlin: people, animals and quiet everyday scenes in oil, oil pastel and pencil.">
+  <meta name="author" content="Polina Ziemlinska">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Polina Ziemlinska">
+  <meta property="og:title" content="Polina Ziemlinska — Figurative Painter in Berlin">
+  <meta property="og:description" content="Paintings by Polina Ziemlinska, an emerging figurative artist in Berlin: people, animals and quiet everyday scenes in oil, oil pastel and pencil.">
+  <meta property="og:locale" content="en_GB">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rethink+Sans:ital,wght@0,400;0,500;1,400&family=Spectral:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/theme.js"></script>
+</head>
+<body>
+
+  <header class="sidebar" data-page>
+    <a class="brand" href="index.html">Polina Ziemlinska</a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html" aria-current="page">Works</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch colour mode">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg>
+      <span class="tt-label">Dark mode</span>
+    </button>
+  </header>
+
+  <main class="main" data-page>
+    <h1 class="intro">Emerging figurative artist based in Berlin.<br>I paint people, animals, everyday quiet moments and simple scenes that hold something tender, private, and emotionally charged.</h1>
+
+    <!-- Paintings are added here automatically from content/works.json -->
+    <div class="works" id="works"></div>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        <a href="mailto:p.ziemlinska@gmail.com">p.ziemlinska@gmail.com</a>
+        <a href="https://www.instagram.com/polinska.paints/" target="_blank" rel="noopener">Instagram</a>
+        <span class="copy">© Polina Ziemlinska. All rights reserved.</span>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Painting overlay -->
+  <div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="ov-title" aria-hidden="true">
+    <div class="ov-bar">
+      <div class="ov-nav">
+        <button class="ov-btn" type="button" data-prev aria-label="Previous work">← Prev</button>
+        <span class="ov-count" aria-live="polite"></span>
+        <button class="ov-btn" type="button" data-next aria-label="Next work">Next →</button>
+      </div>
+      <div class="ov-actions">
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch colour mode">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg>
+          <span class="tt-label">Dark mode</span>
+        </button>
+        <button class="ov-btn" type="button" data-close>Close ✕</button>
+      </div>
+    </div>
+    <div class="ov-body">
+      <div class="ov-stage">
+        <div class="ov-main"></div>
+        <div class="ov-thumbs" hidden></div>
+      </div>
+      <div class="ov-info">
+        <h2 class="ov-title" id="ov-title"></h2>
+        <dl class="ov-details"></dl>
+        <div class="ov-text"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/works.js"></script>
+</body>
+</html>

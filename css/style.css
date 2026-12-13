@@ -1,0 +1,564 @@
+/* ==========================================================
+   Polina Ziemlinska — portfolio
+   Colours, fonts and spacing are set once here in :root.
+   ========================================================== */
+
+:root {
+  --bg: #ffffff;
+  --text: #111111;
+  --muted: #707070;
+  --line: #e7e7e7;
+  --accent: #2f4bd6;          /* the blue used for year / availability */
+  --placeholder: #e6e5e2;     /* grey box shown until a photo is added */
+  --placeholder-hover: #dddcd8;
+  color-scheme: light;
+
+  --sans: "Rethink Sans", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;   /* labels, links, paragraphs */
+  --serif: "Spectral", Georgia, "Times New Roman", serif;                                  /* headlines */
+
+  --side: 268px;              /* width of the fixed left menu */
+  --gutter: 18px;             /* space between paintings */
+}
+
+/* Dark mode colours — used when the visitor picks dark mode with the switch,
+   or (before they pick) when their device is set to dark mode */
+:root[data-theme="dark"] {
+  --bg: #121212;
+  --text: #e9dcc3;
+  --muted: #a0937d;
+  --line: #2d2a25;
+  --accent: #8fa1ff;
+  --placeholder: #262625;
+  --placeholder-hover: #2f2f2e;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #121212;
+    --text: #e9dcc3;
+    --muted: #a0937d;
+    --line: #2d2a25;
+    --accent: #8fa1ff;
+    --placeholder: #262625;
+    --placeholder-hover: #2f2f2e;
+    color-scheme: dark;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; background: var(--bg); }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  transition: background-color .3s, color .3s;
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a { color: inherit; }
+img { display: block; max-width: 100%; }
+button { font: inherit; color: inherit; }
+
+:focus-visible { outline: 1.5px solid var(--accent); outline-offset: 3px; }
+
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+/* ---------- Left menu (fixed) ---------- */
+
+.sidebar {
+  position: fixed;
+  top: 0; left: 0; bottom: 0;
+  width: var(--side);
+  padding: 22px 18px;
+  z-index: 20;
+}
+
+.brand {
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+}
+
+.nav {
+  margin-top: 148px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.nav a {
+  font-size: 15px;
+  text-decoration: none;
+  width: fit-content;
+  color: var(--muted);
+  transition: color .15s;
+}
+.nav a:hover,
+.nav a[aria-current="page"] { color: var(--text); }
+.nav a[aria-current="page"] {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+/* ---------- Dark / light switch ---------- */
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: none;
+  border: 0;
+  padding: 6px 0;
+  font-size: 13px;
+  color: var(--muted);
+  cursor: pointer;
+  transition: color .15s;
+}
+.theme-toggle:hover { color: var(--text); }
+.theme-toggle svg { width: 15px; height: 15px; flex-shrink: 0; }
+
+/* in the left menu it sits at the bottom */
+.sidebar .theme-toggle {
+  position: absolute;
+  left: 18px;
+  bottom: 18px;
+}
+
+/* ---------- Page area ---------- */
+
+.main {
+  margin-left: var(--side);
+  padding-right: var(--gutter);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--line);
+}
+
+.intro {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(28px, 2.7vw, 40px);
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+  max-width: 23em;
+  margin: 52px 0 60px;
+}
+
+/* short text under the intro on the Works page */
+.statement {
+  max-width: 38em;
+  font-size: 16px;
+  line-height: 1.65;
+  margin: -28px 0 64px;
+}
+
+/* ---------- Works grid ---------- */
+
+.works {
+  display: flex;
+  flex-direction: column;
+  gap: 76px;
+}
+
+/* title above a section of works, e.g. "Drawing" */
+.works-section {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(26px, 2.4vw, 34px);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  margin: 40px 0 -32px;
+  padding-top: 40px;
+  border-top: 1px solid var(--line);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: repeat(var(--cols, 2), minmax(0, 1fr));
+  column-gap: var(--gutter);
+  align-items: start;
+}
+
+.card {
+  display: block;
+  text-decoration: none;
+  cursor: zoom-in;
+}
+
+.frame {
+  position: relative;
+  background: var(--placeholder);
+  overflow: hidden;
+  transition: transform .45s cubic-bezier(.2, .7, .2, 1), background-color .25s;
+}
+.frame img {
+  width: 100%;
+  height: auto;
+}
+/* while there's no photo (or it's still loading), keep the grey box at the painting's proportions */
+.frame.is-empty { aspect-ratio: var(--r, 0.8); }
+.frame.is-empty img { position: absolute; inset: 0; opacity: 0; }
+
+/* on hover the whole painting grows slightly */
+.card:hover .frame { transform: scale(1.025); }
+.card:hover .frame.is-empty { background: var(--placeholder-hover); }
+
+.caption {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 14px;
+  margin-top: 20px;
+}
+
+.c-title {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 18px;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+.c-sub {
+  font-size: 14px;
+  margin-top: 3px;
+}
+
+.c-meta {
+  flex-shrink: 0;
+  text-align: right;
+  font-size: 11.5px;
+  line-height: 1.35;
+  color: var(--accent);
+  padding-top: 2px;
+}
+.is-sold { color: var(--muted); }
+
+/* ---------- Footer ---------- */
+
+.footer {
+  margin-top: auto;
+  padding-top: 130px;
+}
+.footer-inner {
+  border-top: 1px solid var(--line);
+  padding: 56px 0 48px;
+  display: flex;
+  align-items: center;
+  gap: 36px;
+  font-size: 12px;
+}
+.footer a { text-decoration: none; }
+.footer a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.footer .copy { margin-left: auto; color: var(--muted); }
+
+/* ---------- About ---------- */
+
+.about {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  column-gap: 56px;
+  margin-top: 52px;
+  align-items: start;
+}
+
+.portrait {
+  position: sticky;
+  top: 52px;
+  aspect-ratio: 4 / 5;
+  background: var(--placeholder);
+  overflow: hidden;
+}
+.portrait img { width: 100%; height: 100%; object-fit: cover; }
+
+.lead {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(24px, 2.2vw, 32px);
+  line-height: 1.22;
+  letter-spacing: -0.025em;
+  margin: 0 0 32px;
+}
+
+.prose { max-width: 36em; }
+.prose p {
+  font-size: 16px;
+  line-height: 1.65;
+  margin: 0 0 1.1em;
+}
+
+.prose a { text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.prose a:hover { color: var(--accent); }
+
+.cv { margin-top: 64px; max-width: 40em; }
+.practice { margin-top: 56px; }
+.practice h2,
+.cv h2 {
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  color: var(--muted);
+  margin: 0 0 14px;
+}
+.cv section + section { margin-top: 44px; }
+.cv ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.cv li {
+  display: grid;
+  grid-template-columns: 84px 1fr;
+  gap: 16px;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 14.5px;
+}
+.cv li span:first-child { color: var(--accent); font-size: 13px; padding-top: 1px; }
+
+/* ---------- Contact ---------- */
+
+.contact-list {
+  margin: 0;
+  max-width: 46em;
+  border-top: 1px solid var(--line);
+}
+.contact-list > div {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: 16px;
+  align-items: baseline;
+  padding: 22px 0;
+  border-bottom: 1px solid var(--line);
+}
+.contact-list dt { font-size: 13px; color: var(--muted); }
+.contact-list dd {
+  margin: 0;
+  font-size: clamp(19px, 1.7vw, 24px);
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+.contact-list a { text-decoration: none; }
+.contact-list a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
+
+.note {
+  margin-top: 28px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+/* ==========================================================
+   Overlay (opens when a painting is clicked)
+   ========================================================== */
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: var(--bg);
+  display: none;
+  flex-direction: column;
+}
+.overlay.is-open { display: flex; animation: ov-in .22s ease-out; }
+@keyframes ov-in { from { opacity: 0; } to { opacity: 1; } }
+
+.ov-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+  flex-shrink: 0;
+}
+.ov-nav { display: flex; align-items: center; gap: 20px; }
+.ov-actions { display: flex; align-items: center; gap: 22px; }
+.ov-bar .tt-label { display: none; }
+.ov-btn {
+  background: none;
+  border: 0;
+  padding: 6px 0;
+  cursor: pointer;
+  color: var(--text);
+}
+.ov-btn:hover { text-decoration: underline; text-underline-offset: 4px; }
+.ov-count { color: var(--muted); font-variant-numeric: tabular-nums; min-width: 3.5em; text-align: center; }
+
+.ov-body {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 400px;
+}
+
+.ov-stage {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: 36px 48px 28px;
+  gap: 18px;
+}
+
+/* The main image always fits inside this box, whatever its proportions */
+.ov-main {
+  flex: 1;
+  min-height: 0;
+  container-type: size;
+  display: grid;
+  place-items: center;
+}
+.ov-main img {
+  max-width: 100cqw;
+  max-height: 100cqh;
+  width: auto;
+  height: auto;
+}
+.ov-ph {
+  background: var(--placeholder);
+  width: min(100cqw, 100cqh * var(--r));
+  height: min(100cqh, 100cqw / var(--r));
+}
+
+.ov-thumbs {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+.ov-thumbs[hidden] { display: none; }
+.thumb {
+  width: 54px;
+  height: 54px;
+  padding: 0;
+  border: 0;
+  background: var(--placeholder);
+  cursor: pointer;
+  opacity: .5;
+  transition: opacity .15s;
+  overflow: hidden;
+}
+.thumb img { width: 100%; height: 100%; object-fit: cover; }
+.thumb:hover { opacity: .85; }
+.thumb[aria-current="true"] { opacity: 1; outline: 1px solid var(--text); outline-offset: 3px; }
+
+.ov-info {
+  border-left: 1px solid var(--line);
+  padding: 44px 36px 48px;
+  overflow-y: auto;
+}
+
+.ov-title {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 34px;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  margin: 0 0 28px;
+}
+
+.ov-details { margin: 0 0 32px; border-top: 1px solid var(--line); }
+.ov-details > div {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+}
+.ov-details dt { color: var(--muted); font-size: 13px; }
+.ov-details dd { margin: 0; }
+.ov-details .status { color: var(--accent); }
+.ov-details .status.is-sold { color: var(--muted); }
+
+.ov-text p {
+  font-size: 16px;
+  line-height: 1.65;
+  margin: 0 0 1em;
+}
+
+html.ov-locked { overflow: hidden; }
+
+/* ==========================================================
+   Smaller screens
+   ========================================================== */
+
+@media (max-width: 1100px) {
+  :root { --side: 200px; }
+  .ov-body { grid-template-columns: minmax(0, 1fr) 340px; }
+  .ov-stage { padding: 28px 28px 22px; }
+}
+
+@media (max-width: 820px) {
+  :root { --gutter: 16px; }
+
+  /* the left menu becomes a bar at the top */
+  .sidebar {
+    position: sticky;
+    width: auto;
+    bottom: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 16px var(--gutter);
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav { margin: 0 0 0 auto; flex-direction: row; gap: 20px; }
+  .sidebar .theme-toggle { position: static; padding: 6px 0 6px 4px; }
+  .theme-toggle .tt-label { display: none; }
+
+  .main {
+    margin-left: 0;
+    padding: 0 var(--gutter);
+    border-top: 0;
+    min-height: calc(100vh - 56px);
+  }
+  .intro { margin: 32px 0 40px; font-size: 27px; }
+  .statement { margin: -16px 0 44px; font-size: 15.5px; }
+
+  .works { gap: 48px; }
+  .works-section { margin: 24px 0 -24px; padding-top: 28px; font-size: 26px; }
+  .row { grid-template-columns: 1fr; row-gap: 48px; }
+  .caption { margin-top: 14px; }
+
+  .footer { padding-top: 88px; }
+  .footer-inner { padding: 32px 0 36px; gap: 22px; flex-wrap: wrap; }
+
+  .about { grid-template-columns: 1fr; row-gap: 36px; margin-top: 32px; }
+  .portrait { position: static; max-width: 420px; }
+
+  .contact-list > div { grid-template-columns: 1fr; gap: 4px; padding: 18px 0; }
+
+  /* overlay stacks: image on top, text below, whole thing scrolls */
+  .ov-bar { padding: 12px var(--gutter); }
+  .ov-nav { gap: 14px; }
+  .ov-body { display: block; overflow-y: auto; }
+  .ov-stage { padding: 16px var(--gutter) 20px; }
+  .ov-main { flex: none; height: 64vh; height: 64svh; }
+  .ov-info { border-left: 0; border-top: 1px solid var(--line); padding: 26px var(--gutter) 56px; overflow: visible; }
+  .ov-title { font-size: 28px; margin-bottom: 22px; }
+}
+
+@media (max-width: 400px) {
+  .brand { font-size: 14px; }
+  .nav { gap: 14px; }
+  .nav a { font-size: 14px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .overlay.is-open { animation: none; }
+  * { transition: none !important; }
+}
+
+/* shown only if the works can't be loaded */
+.works-error { color: var(--muted); font-size: 15px; }

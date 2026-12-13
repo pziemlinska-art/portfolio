@@ -1,0 +1,63 @@
+# Settings for the editor at https://app.pagescms.org
+# It lets you add, edit and reorder works without touching code.
+
+media:
+  input: images/works
+  output: images/works
+  extensions: [jpg, jpeg, png, webp]
+
+content:
+  - name: works
+    label: Works
+    type: file
+    path: content/works.json
+    list: true
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+        description: "The link to the work is made from the title."
+      - name: year
+        label: Year
+        type: number
+      - name: medium
+        label: Medium
+        type: string
+        description: "e.g. Oil on canvas"
+      - name: size
+        label: Size
+        type: string
+        description: "e.g. 40 × 50 cm"
+      - name: status
+        label: Availability
+        type: select
+        default: request
+        options:
+          values:
+            - { value: request, label: "Price on request" }
+            - { value: available, label: "Available (for sale)" }
+            - { value: sold, label: "Sold" }
+            - { value: none, label: "Don't show (year only)" }
+      - name: price
+        label: Price
+        type: string
+        description: "Optional, e.g. € 800. Shown only when Availability is 'Available'."
+      - name: section
+        label: Section
+        type: select
+        default: paintings
+        options:
+          values:
+            - { value: paintings, label: "Paintings" }
+            - { value: drawing, label: "Drawing" }
+      - name: images
+        label: Photos
+        type: image
+        description: "The first photo is shown in the grid. All of them appear when the work is opened."
+        options:
+          multiple: true
+      - name: description
+        label: Description
+        type: text
+        description: "Leave an empty line between paragraphs."
