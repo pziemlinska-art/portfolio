@@ -151,7 +151,7 @@ button { font: inherit; color: inherit; }
   font-weight: 400;
   font-size: clamp(28px, 2.7vw, 40px);
   line-height: 1.18;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.04em;
   max-width: 23em;
   margin: 52px 0 60px;
 }
@@ -287,7 +287,7 @@ button { font: inherit; color: inherit; }
   font-weight: 400;
   font-size: clamp(24px, 2.2vw, 32px);
   line-height: 1.22;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.04em;
   margin: 0 0 32px;
 }
 
