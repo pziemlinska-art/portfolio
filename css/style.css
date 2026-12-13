@@ -238,10 +238,10 @@ button { font: inherit; color: inherit; }
 .c-meta {
   flex-shrink: 0;
   text-align: right;
-  font-size: 11.5px;
+  font-size: 14px;
   line-height: 1.35;
   color: var(--accent);
-  padding-top: 2px;
+  padding-top: 4px;
 }
 .is-sold { color: var(--muted); }
 
