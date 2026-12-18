@@ -92,7 +92,7 @@
 
   // Reads each work's first photo size, so the grid knows which works are vertical.
   // Only the start of each file is needed; the browser keeps the rest loading.
-  function measure(work) {
+  function measure(work, index) {
     return new Promise(function (resolve) {
       var src = imagesOf(work)[0];
       if (!src) return resolve();
@@ -101,6 +101,10 @@
         if (done) return;
         done = true; clearInterval(timer);
         if (img.naturalWidth && img.naturalHeight) work.ratio = img.naturalWidth + "/" + img.naturalHeight;
+        // Works further down only needed their shape: stop the download here,
+        // so their photos load later, when the visitor scrolls to them.
+        img.onload = img.onerror = null;
+        if (index > 1 && !img.complete) img.src = "data:,";
         resolve();
       }
       img.onload = img.onerror = finish;
@@ -148,6 +152,38 @@
     img.src = src;
     box.appendChild(img);
     return box;
+  }
+
+  /* ---------- loading skeleton ---------- */
+
+  // Grey shimmering cards shown until the works list and photo shapes are ready.
+  function showSkeleton() {
+    grid.setAttribute("aria-busy", "true");
+    [2, 3].forEach(function (cols) {
+      var row = el("div", "row is-skeleton");
+      row.style.setProperty("--cols", cols);
+      row.setAttribute("aria-hidden", "true");
+      for (var c = 0; c < cols; c++) {
+        var a = el("div", "card is-skeleton");
+        var box = el("div", "frame is-empty");
+        box.style.setProperty("--r", cols === 2 ? 1.25 : 0.8);
+        a.appendChild(box);
+        var cap = el("div", "caption");
+        var left = el("div");
+        left.appendChild(el("span", "sk-line sk-title"));
+        left.appendChild(el("span", "sk-line sk-sub"));
+        cap.appendChild(left);
+        cap.appendChild(el("span", "sk-line sk-meta"));
+        a.appendChild(cap);
+        row.appendChild(a);
+      }
+      grid.appendChild(row);
+    });
+  }
+
+  function hideSkeleton() {
+    Array.prototype.forEach.call(grid.querySelectorAll(".is-skeleton.row"), function (r) { r.remove(); });
+    grid.removeAttribute("aria-busy");
   }
 
   /* ---------- grid ---------- */
@@ -404,6 +440,8 @@
 
   window.addEventListener("hashchange", syncWithHash);
 
+  showSkeleton();
+
   fetch(DATA_URL, { cache: "no-cache" })
     .then(function (res) { if (!res.ok) throw new Error(res.status); return res.json(); })
     .then(function (data) {
@@ -412,10 +450,12 @@
     })
     .then(function (all) {
       arrange(all);
+      hideSkeleton();
       buildGrid();
       syncWithHash();   // a shared link like /#work/search opens that painting directly
     })
     .catch(function (err) {
+      hideSkeleton();
       grid.appendChild(el("p", "works-error", "The works couldn't be loaded. Please refresh the page."));
       if (window.console) console.error("Could not load " + DATA_URL, err);
     });
